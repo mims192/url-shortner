@@ -5,6 +5,8 @@ import Landingpage from './pages/Landingpage'
 import Dashboard from './pages/Dashboard'
 import Auth from './pages/Auth'
 import RedirectLink from './pages/RedirectLink'
+import UrlProvider from './context'
+import RequireAuth from './components/Requireauth'
 const router=createBrowserRouter([
   {
     element:<AppLayout/>,
@@ -16,7 +18,10 @@ const router=createBrowserRouter([
       },
       {
         path:'/dashboard',
-        element:<Dashboard/>
+        element:<RequireAuth>
+           <Dashboard/>
+        </RequireAuth>
+       
       },
       {
         path:'/auth',
@@ -24,7 +29,7 @@ const router=createBrowserRouter([
       },
       {
         path:'/link/:id',
-        element:<Link/> 
+        element:<RequireAuth><Link/></RequireAuth>
 
       },
       {
@@ -35,11 +40,10 @@ const router=createBrowserRouter([
   }
 ])
 function App() {
-  return (
-    <div>
+  return <UrlProvider>
        <RouterProvider router={router}/>
-    </div>
-  )
+    </UrlProvider>
+  
 }
 
 export default App

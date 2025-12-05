@@ -1,13 +1,20 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Hamburger from "hamburger-react";
+import { UrlState } from "../context";
+import useFetch from "../hooks/usefetch";
+import { logout } from "../db/apiAuth";
 
 function Header() {
   const navigate = useNavigate();
-  const user = true;
+
   const [show, setShow] = useState(false);
+  
+  const {user,fetchUser}=UrlState()
 
   const menuRef = useRef(null);
+
+  const {loading,fn:fnlogout}=useFetch(logout)
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -42,7 +49,7 @@ function Header() {
       ) : (
         <div className="relative" ref={menuRef}>
           {/* Hamburger toggler */}
-          <Hamburger toggled={show} toggle={setShow} color="white" />
+          <Hamburger  toggled={show} toggle={setShow} color="white" />
 
           {/* Dropdown */}
           {show && (
@@ -53,7 +60,9 @@ function Header() {
               <li className="p-2 border-b cursor-pointer hover:bg-slate-200">
                 My Links
               </li>
-              <li className="p-2 cursor-pointer hover:bg-red-400 duration-200 text-red-600 hover:text-white">
+              <li className="p-2 cursor-pointer hover:bg-red-400 duration-200 text-red-600 hover:text-white" onClick={()=>
+                fnlogout().then(()=>{navigate('/auth')})
+              } >
                 Logout
               </li>
             </ul>

@@ -8,7 +8,7 @@ function Accordin() {
   };
 
   return (
-    <div className="mt-5 mx-auto w-[80%] space-y-3">
+    <div className="mt-5 ml-30 space-y-3">
 
       {/* Item 1 */}
       <div className="bg-slate-800 text-white rounded border-b">
